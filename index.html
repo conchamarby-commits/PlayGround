@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="Enter the Tokyo ward and test your cursed energy in a fast, playable anime-inspired arena brawler.">
+  <title>Cursed Clash — Tokyo Ward</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Cursed Clash home"><span class="brand-mark">呪</span><span>CURSED<span class="brand-light">CLASH</span></span></a>
+      <div class="season"><span class="live-dot"></span> TOKYO WARD <span class="season-divider">/</span> NIGHT 01</div>
+      <button class="sound-button" id="sound-toggle" aria-label="Toggle sound effects"><span class="sound-icon">♪</span><span class="sound-label">SOUND ON</span></button>
+    </header>
+
+    <main>
+      <section class="intro-row">
+        <div><div class="kicker">JUJUTSU HIGH · FIELD EXERCISE 01</div><h1>THE CURSE <em>IS HERE.</em></h1></div>
+        <div class="round-pill"><span class="round-star">✳</span> GRADE 4 <b>·</b> SOLO EXORCISM</div>
+      </section>
+
+      <section class="arena-card" aria-label="Cursed Clash game arena">
+        <div class="arena-head">
+          <div class="fighter fighter-player">
+            <div class="fighter-avatar yuji-avatar"><span>悠</span><i></i></div>
+            <div class="fighter-info"><div class="fighter-name">YUJI ITADORI <span class="you-tag">YOU</span></div><div class="meter-label"><span>VITALITY</span><span id="player-hp-text">100</span></div><div class="meter health-meter"><span id="player-hp"></span></div></div>
+          </div>
+          <div class="match-center"><div class="timer-label">TIME LEFT</div><div class="timer" id="timer">60<span>.00</span></div><div class="round-label">WARD 01 <i>•</i> ROUND 1</div></div>
+          <div class="fighter fighter-enemy">
+            <div class="fighter-info"><div class="fighter-name enemy-name">VEIL CURSE <span class="grade-tag">GRADE 4</span></div><div class="meter-label"><span>VITALITY</span><span id="enemy-hp-text">100</span></div><div class="meter health-meter enemy-meter"><span id="enemy-hp"></span></div></div>
+            <div class="fighter-avatar curse-avatar"><span>呪</span><i></i></div>
+          </div>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="game" width="960" height="500" aria-label="Fight the veil curse in the Tokyo ward"></canvas>
+          <div class="arena-vignette"></div>
+          <div class="stage-label"><span class="stage-icon">⌖</span> SHIBUYA · CURSED ZONE 04</div>
+          <div class="combo-readout" id="combo-readout"><strong id="combo-number">0</strong><span>HIT<br>COMBO</span></div>
+          <div class="game-overlay" id="game-overlay">
+            <div class="overlay-sigil">呪</div><div class="overlay-kicker">A CURSE HAS BREACHED THE VEIL</div>
+            <h2 id="overlay-title">EXORCISE<br><em>THE VEIL CURSE.</em></h2>
+            <p id="overlay-copy">Step into the ward. Land your strikes, build cursed energy, and finish the curse before time runs out.</p>
+            <button class="primary-button" id="start-button"><span>ENTER THE WARD</span><b>→</b></button>
+            <div class="overlay-hint">WASD / ARROWS TO MOVE <i>·</i> J TO STRIKE <i>·</i> K TO UNLEASH</div>
+          </div>
+          <div class="impact-flash" id="impact-flash"></div>
+        </div>
+
+        <div class="arena-foot">
+          <div class="energy-block"><div class="energy-heading"><span>CURSED ENERGY</span><span id="energy-label">0%</span></div><div class="energy-track"><span id="energy-fill"></span><i></i><i></i><i></i><i></i></div></div>
+          <div class="fight-status" id="fight-status"><span class="status-pulse"></span><span id="status-text">AWAITING EXORCIST</span></div>
+          <button class="restart-button" id="restart-button" title="Restart fight" aria-label="Restart fight">↻ <span>RESTART</span></button>
+        </div>
+      </section>
+
+      <section class="bottom-row">
+        <div class="controls-card">
+          <div class="section-label"><span class="label-line"></span> YOUR TECHNIQUE</div>
+          <div class="move-list">
+            <div class="move"><span class="keycap">A</span><span class="keycap">D</span><div><b>MOVE</b><small>Close the distance</small></div></div>
+            <div class="move"><span class="keycap attack-key">J</span><div><b>DIVERGENT FIST</b><small>Build cursed energy</small></div></div>
+            <div class="move"><span class="keycap special-key">K</span><div><b>BLACK FLASH</b><small>Spend 40% energy</small></div></div>
+          </div>
+        </div>
+        <div class="field-note"><span class="note-mark">✳</span><div><div class="section-label">FIELD NOTE <span class="note-number">#01</span></div><p>“A curse is born from the fear we leave behind. Don't let it get close.”</p><span class="note-signature">— KENTO NANAMI</span></div></div>
+      </section>
+      <div class="mobile-controls" aria-label="Touch controls">
+        <div class="move-pad"><button data-control="left" aria-label="Move left">←</button><button data-control="right" aria-label="Move right">→</button></div>
+        <div class="action-pad"><button class="touch-attack" data-control="attack">STRIKE <span>J</span></button><button class="touch-special" data-control="special">BLACK FLASH <span>K</span></button></div>
+      </div>
+    </main>
+    <footer><span>CURSED CLASH <i>©</i> FIELD SIMULATION</span><span>FOR ENTERTAINMENT ONLY <b>✳</b></span></footer>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
